@@ -22,6 +22,10 @@
       "rev": "09b2101fe0ad3092799201259387774c6247839a",
       "src": "https://github.com/GustavEikaas/easy-dotnet.nvim"
     },
+    "flexoki-neovim": {
+      "rev": "c3e2251e813d29d885a7cbbe9808a7af234d845d",
+      "src": "https://github.com/kepano/flexoki-neovim"
+    },
     "friendly-snippets": {
       "rev": "b2ea5c41a150ba72fb656eedb4ed0a86d138d945",
       "src": "https://github.com/rafamadriz/friendly-snippets"

@@ -2,6 +2,7 @@ vim.pack.add({
     'https://github.com/yorickpeterse/vim-paper',
     'https://github.com/catppuccin/nvim',
     'https://github.com/f4z3r/gruvbox-material.nvim',
+    'https://github.com/kepano/flexoki-neovim',
 })
 
 require('catppuccin').setup()
