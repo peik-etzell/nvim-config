@@ -1,27 +1,17 @@
-return {
-    {
-        'iamcco/markdown-preview.nvim',
-        cmd = {
-            'MarkdownPreviewToggle',
-            'MarkdownPreview',
-            'MarkdownPreviewStop',
-        },
-        ft = { 'markdown' },
-        build = 'cd app && yarn install',
-        init = function()
-            vim.g.mkdp_filetypes = { 'markdown' }
-        end,
-    },
-    {
-        'MeanderingProgrammer/render-markdown.nvim',
-        dependencies = {
-            'nvim-treesitter/nvim-treesitter',
-            'nvim-tree/nvim-web-devicons',
-        },
-        ---@module 'render-markdown'
-        ---@type render.md.UserConfig
-        opts = {
-            completions = { blink = { enabled = true } },
-        },
-    },
-}
+vim.api.nvim_create_autocmd('PackChanged', {
+    callback = function(ev)
+        local name = ev.data.spec.name
+        local kind = ev.data.kind
+        if kind ~= 'install' and kind ~= 'update' then
+            return
+        end
+        if name == 'markdown-preview.nvim' then
+            if not ev.data.active then
+                vim.cmd.packadd(name)
+            end
+            vim.fn['mkdp#util#install']()
+        end
+    end,
+})
+
+vim.pack.add({ 'https://github.com/iamcco/markdown-preview.nvim' })
