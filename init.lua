@@ -1,3 +1,5 @@
+vim.loader.enable()
+
 local set = vim.opt
 
 local sysname = vim.uv.os_uname().sysname
