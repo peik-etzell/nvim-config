@@ -8,7 +8,7 @@ vim.pack.add({
 require('catppuccin').setup()
 require('gruvbox-material').setup()
 
-local default = 'habamax'
+local default = 'paper'
 local store_path = vim.fn.stdpath('state') .. '/colorscheme'
 
 local function load()
