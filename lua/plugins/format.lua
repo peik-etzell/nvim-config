@@ -38,6 +38,7 @@ require('conform').setup({
         jsonc = { 'deno_fmt' },
         c = { 'clang-format' },
         cpp = { 'clang-format' },
+        cmake = { lsp_format = 'prefer', 'cmake_format' },
     },
 })
 
