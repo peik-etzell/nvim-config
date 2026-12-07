@@ -39,6 +39,7 @@ vim.lsp.enable({
     'svelte',
     'texlab',
     'tinymist',
+    'wgsl_analyzer',
     'yamlls',
     'zls',
     -- 'basedpyright',

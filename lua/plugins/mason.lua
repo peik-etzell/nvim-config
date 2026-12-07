@@ -33,6 +33,7 @@ local ensure_installed = {
     'stylua',
     'superhtml',
     'tree-sitter-cli',
+    'wgsl-analyzer',
     'yaml-language-server',
 }
 
