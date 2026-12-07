@@ -44,11 +44,12 @@ require('mason').setup({
 })
 
 vim.api.nvim_create_user_command('MasonInstallAll', function()
-    require('mason-registry').update()
-    for _, pkg_name in ipairs(ensure_installed) do
-        local pkg = require('mason-registry').get_package(pkg_name)
-        if not pkg:is_installed() then
-            vim.cmd('MasonInstall ' .. pkg_name)
+    require('mason-registry').update(function(_, _)
+        for _, pkg_name in ipairs(ensure_installed) do
+            local pkg = require('mason-registry').get_package(pkg_name)
+            if not pkg:is_installed() then
+                vim.cmd('MasonInstall ' .. pkg_name)
+            end
         end
-    end
+    end)
 end, {})
