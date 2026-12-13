@@ -21,8 +21,6 @@ vim.lsp.enable({
     'denols',
     'docker_compose_language_service',
     'dockerls',
-    'elmls',
-    'eslint',
     'fish_lsp',
     'html',
     'json',
@@ -32,17 +30,13 @@ vim.lsp.enable({
     'neocmake',
     'nil_ls',
     'openscad_lsp',
-    'postgres_lsp',
     'rust_analyzer',
     'slangd',
     'superhtml',
-    'svelte',
-    'texlab',
     'tinymist',
     'wgsl_analyzer',
     'yamlls',
     'zls',
-    -- 'basedpyright',
 })
 
 local function dap_hover()
