@@ -9,18 +9,14 @@ require('vim._core.ui2').enable({
             default = 'cmd',
             progress = 'msg',
         },
-        cmd = { -- Options related to messages in the cmdline window.
-            height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-        },
         dialog = { -- Options related to dialog window.
             height = 0.5, -- Maximum height.
         },
         msg = { -- Options related to msg window.
-            height = 5, -- Maximum height.
-            timeout = 4000, -- Time a message is visible in the message window.
+            height = 0.5, -- Maximum height.
         },
         pager = { -- Options related to message window.
-            height = 1, -- Maximum height.
+            height = 0.999, -- Maximum height.
         },
     },
 })
