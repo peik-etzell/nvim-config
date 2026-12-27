@@ -30,13 +30,17 @@ require('luasnip.loaders.from_lua').lazy_load({
 
 require('blink.cmp').setup({
     keymap = {
-        preset = 'super-tab',
+        preset = 'none',
+
+        ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
+        ['<Up>'] = { 'select_prev', 'fallback' },
+        ['<Down>'] = { 'select_next', 'fallback' },
         ['<Tab>'] = {
             'select_and_accept',
             'fallback',
         },
-        ['<C-l>'] = { 'snippet_forward' },
-        ['<C-h>'] = { 'snippet_backward' },
+        ['<C-h>'] = { 'snippet_backward', 'fallback' },
+        ['<C-l>'] = { 'snippet_forward', 'fallback' },
     },
     cmdline = {
         enabled = false,

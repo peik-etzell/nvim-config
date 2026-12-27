@@ -194,13 +194,21 @@ local function render(t)
     return out
 end
 
-local function write(bufnr, t)
+local function insert_like()
+    local m = vim.api.nvim_get_mode().mode
+    return m == 'i' or m == 'R'
+end
+
+local function write(bufnr, t, join)
+    if join then
+        pcall(vim.cmd.undojoin) -- E790 if nothing to join
+    end
     api.nvim_buf_set_lines(bufnr, t.first - 1, t.last, false, render(t))
     t.last = t.first + #t.rows - 1
 end
 
 --- Put the cursor at the start of cell `c` on buffer line `lnum`.
-local function goto_cell(bufnr, lnum, c)
+local function goto_cell(bufnr, lnum, c, insert)
     local line = api.nvim_buf_get_lines(bufnr, lnum - 1, lnum, false)[1]
     if not line then
         return
@@ -211,6 +219,18 @@ local function goto_cell(bufnr, lnum, c)
     end
     local left = pos[c] or #line
     local right = pos[c + 1] or (#line + 1)
+
+    if insert then
+        -- last non-blank byte of the cell; 1-based e is the 0-based column
+        -- of the byte *after* it, which is where insert-mode typing goes.
+        local e = right - 1
+        while e > left and line:sub(e, e):match('%s') do
+            e = e - 1
+        end
+        api.nvim_win_set_cursor(0, { lnum, math.min(e, #line - 1) })
+        return
+    end
+
     local i = left + 1
     while i < right and line:sub(i, i) == ' ' do
         i = i + 1
@@ -244,7 +264,7 @@ function M.in_table(bufnr, lnum)
 end
 
 --- Insert an empty row below the cursor's row (or below the header rule).
---- @param opts? { bufnr?: integer, lnum?: integer, col?: integer, insert?: boolean }
+--- @param opts? { bufnr?: integer, lnum?: integer, col?: integer}
 function M.add_row(opts)
     local bufnr, lnum, col = resolve(opts)
     local lines = api.nvim_buf_get_lines(bufnr, 0, -1, false)
@@ -262,11 +282,9 @@ function M.add_row(opts)
     end
     table.insert(t.rows, insert_at, new)
 
-    write(bufnr, t)
-    goto_cell(bufnr, t.first + insert_at - 1, c)
-    if opts and opts.insert then
-        vim.cmd('startinsert!')
-    end
+    local ins = insert_like()
+    write(bufnr, t, ins)
+    goto_cell(bufnr, t.first + insert_at - 1, c, ins)
 end
 
 --- Insert an empty column to the right of the cursor's cell.
@@ -287,7 +305,7 @@ function M.add_column(opts)
     table.insert(t.aligns, insert_at, t.aligns[c] or 'left')
 
     write(bufnr, t)
-    goto_cell(bufnr, lnum, insert_at)
+    goto_cell(bufnr, lnum, insert_at, insert_like())
 end
 
 --- Move to the neighbouring cell. `dir` is "h"/"j"/"k"/"l" (or left/right/up/down).
@@ -328,7 +346,7 @@ function M.move(dir, opts)
         return notify('unknown direction: ' .. tostring(dir))
     end
 
-    goto_cell(bufnr, t.first + r - 1, c)
+    goto_cell(bufnr, t.first + r - 1, c, insert_like())
 end
 
 return M
